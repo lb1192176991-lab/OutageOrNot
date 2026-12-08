@@ -32,7 +32,10 @@ export default function Home() {
         setError(response.data.message || "An error occurred");
       }
     } catch (error: any) {
-      const errorMessage = error.response?.data?.message || error.message || "Error connecting to the server";
+      const errorMessage =
+        error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT'
+          ? 'Request timed out. Please try again.'
+          : error.response?.data?.message || error.message || 'Error connecting to the server';
       setError(errorMessage);
       console.error('API Error:', error);
     } finally {
